@@ -1276,6 +1276,144 @@ a.contact-value:hover {
   }
 }
 
+/* Mobile Content Density Helpers (preserve desktop >= 768px exactly) */
+.mobile-only {
+  display: none;
+}
+
+.mobile-details {
+  margin-top: 0.75rem;
+}
+
+.mobile-details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+  cursor: pointer;
+  list-style: none;
+  padding-block: 0.25rem;
+}
+
+.mobile-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-details summary::after {
+  content: "+";
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.mobile-details[open] summary::after {
+  content: "−";
+}
+
+.mobile-details-body {
+  padding-top: 0.5rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 767px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  a.btn.mobile-only {
+    display: inline-flex;
+  }
+
+  /* Calm, spacious mobile vertical rhythm */
+  .hero {
+    padding-top: 3.25rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-grid {
+    gap: 2.75rem;
+  }
+
+  .hero .accent-rule {
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .hero .lead {
+    margin-bottom: 0;
+  }
+
+  .hero-cta-group {
+    margin-top: 2rem !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  .hero-cta-group .btn-primary {
+    width: 100%;
+    padding-block: 1rem;
+  }
+
+  .hero-secondary-cta {
+    width: auto !important;
+    align-self: center;
+    padding: 0.5rem 0.75rem;
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--brand-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 600;
+  }
+
+  .hero-secondary-cta:hover {
+    background-color: transparent;
+    color: var(--brand-accent);
+  }
+
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .facts-row {
+    padding-block: 2.5rem;
+    gap: 1.75rem 1.5rem;
+  }
+
+  .service-grid {
+    gap: 2.25rem;
+  }
+
+  .packages-grid {
+    gap: 1.75rem;
+  }
+
+  .cta-strip {
+    padding-block: 3.75rem;
+  }
+
+  .site-footer {
+    padding-top: 3.75rem;
+  }
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
