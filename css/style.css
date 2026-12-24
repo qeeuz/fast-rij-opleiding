@@ -1225,12 +1225,12 @@ a.contact-value:hover {
     width: 100%;
   }
 
-  .price-table tr {
-    padding: 1rem 1.15rem;
+  .pricing-exams .price-table tr {
+    padding: 1.5rem 1.15rem;
     border-bottom: 1px solid var(--border);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0.35rem 1rem;
+    gap: 0.6rem 1rem;
     align-items: baseline;
   }
 
@@ -1390,6 +1390,50 @@ a.contact-value:hover {
 
   .section-header {
     margin-bottom: 2.5rem;
+  }
+
+  .pricing-packages .section-header,
+  .pricing-exams .section-header {
+    margin-bottom: 3.25rem;
+  }
+
+  .pricing-packages .packages-grid {
+    gap: 2.5rem;
+  }
+
+  .pricing-exams .table-wrap {
+    margin-bottom: 2rem;
+  }
+
+  .pricing-exams .notice-box,
+  .pricing-exams .price-note {
+    margin-top: 2rem;
+  }
+
+  .topic-row {
+    gap: 0.35rem;
+    padding-block: 3rem;
+  }
+
+  .topic-row h2 {
+    margin-bottom: 0.25rem;
+  }
+
+  .topic-row p {
+    margin-bottom: 0;
+  }
+
+  .topic-row .mobile-details {
+    margin-top: 0.35rem;
+  }
+
+  .steps-list li {
+    gap: 0.75rem;
+    padding-block: 2rem;
+  }
+
+  .steps-list h3 {
+    margin-bottom: 0.15rem;
   }
 
   .facts-row {
