@@ -55,4 +55,48 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
+
+  // Subtle one-time scroll reveal with Intersection Observer
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealSelectors = [
+    'main .section-header',
+    'main .facts-row .fact-item',
+    'main .service-item',
+    'main .package-card',
+    'main .topic-row',
+    'main .steps-list li',
+    'main .faq-item',
+    'main .split > *',
+    'main .split-narrow-wide > *',
+    'main .contact-grid > *',
+    'main .table-wrap',
+    'main .notice-box',
+    'main .cta-strip-inner',
+    'main .prose > *'
+  ];
+
+  const revealTargets = Array.from(document.querySelectorAll(revealSelectors.join(',')));
+
+  if (revealTargets.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        root: null,
+        threshold: 0.08,
+        rootMargin: '0px 0px -24px 0px'
+      }
+    );
+
+    revealTargets.forEach(function (el) {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  }
 })();
