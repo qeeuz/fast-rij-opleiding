@@ -1198,13 +1198,39 @@ a.contact-value:hover {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
   }
 
   .nav-link {
     display: block;
     padding-block: 0.85rem;
     border-bottom: 1px solid var(--border);
+  }
+
+  .site-nav .lang-switch {
+    justify-content: center;
+    align-self: center;
+    gap: 0.5rem;
+    padding: 0.3rem;
+    margin: 0.25rem 0 1rem;
+    background-color: var(--brand-tint);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .site-nav .lang-switch a {
+    padding: 0.45rem 1.25rem;
+    border-radius: 7px;
+  }
+
+  .site-nav .lang-switch a[aria-current="true"] {
+    background-color: var(--surface);
+    color: var(--brand-primary);
+    box-shadow: 0 1px 3px rgba(20, 22, 58, 0.08);
+  }
+
+  .site-nav .lang-switch span[aria-hidden="true"] {
+    display: none;
   }
 
   .nav-cta {
