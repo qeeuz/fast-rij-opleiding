@@ -1172,6 +1172,35 @@ a.contact-value:hover {
 }
 
 @media (max-width: 860px) {
+  .header-inner {
+    gap: 0.75rem;
+  }
+
+  .header-inner > .lang-switch {
+    margin-left: auto;
+    gap: 0.2rem;
+    padding: 0.2rem;
+    background-color: var(--brand-tint);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .header-inner > .lang-switch a {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.78rem;
+    border-radius: 6px;
+  }
+
+  .header-inner > .lang-switch a[aria-current="true"] {
+    background-color: var(--surface);
+    color: var(--brand-primary);
+    box-shadow: 0 1px 2px rgba(20, 22, 58, 0.08);
+  }
+
+  .header-inner > .lang-switch span[aria-hidden="true"] {
+    display: none;
+  }
+
   .nav-toggle {
     display: inline-flex;
   }

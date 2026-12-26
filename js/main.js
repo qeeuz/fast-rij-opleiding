@@ -50,6 +50,26 @@
     });
   }
 
+  // Place NL | EN switcher beside the hamburger button on mobile
+  const langSwitch = document.querySelector('.lang-switch');
+  const headerInner = document.querySelector('.header-inner');
+  const navCta = document.querySelector('.site-nav .nav-cta');
+
+  if (langSwitch && headerInner && toggle && nav && navCta) {
+    function positionLangSwitch() {
+      if (window.innerWidth <= 860) {
+        if (langSwitch.parentElement !== headerInner) {
+          headerInner.insertBefore(langSwitch, toggle);
+        }
+      } else if (langSwitch.parentElement !== nav) {
+        nav.insertBefore(langSwitch, navCta);
+      }
+    }
+
+    positionLangSwitch();
+    window.addEventListener('resize', positionLangSwitch);
+  }
+
   // Update footer copyright year dynamically
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
